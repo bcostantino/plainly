@@ -1,14 +1,14 @@
 # plainly
 
-Plainly is a deliberately simple static site builder CLI (written in Python) that lets you use templates to reuse common HTML without the complexity of a full-featured static site generator. It handles the basics: rendering templates, building pages, and copying static files, all while staying out of the way.
+Plainly is a deliberately simple static site builder CLI (written in Python) that lets you use templates to reuse common HTML. It handles the basics: rendering templates, building pages, and copying static files, all while staying out of the way.
 
-> plainly is not an alterative to heavyweight SSGs like Hugo or Jekyll. It's intended for those developing simple static sites who want to take advantage of the benefits of template engines by reusing common code.
+> Plainly isn't intended to replace heavyweight SSGs like Hugo or Jekyll. It's for simple sites where you want reusable templates without the additional complexity and features of a full-featured static site generator.
 
 
 
 ## Installation
 
-Use the package manager [pip](https://pip.pypa.io/en/stable/) to install plainly.
+Install plainly with pip
 
 ```bash
 pip install git+https://github.com/bcostantino/plainly.git
