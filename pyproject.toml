@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "plainly"
+version = "0.1.0"
+description = "Build plainly simple static sites with Jinja2 templates"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.10"
+
+dependencies = [
+    "feedparser>=6.0.12",
+    "htmlmin>=0.1.12",
+    "humanize>=4.15.0",
+    "Jinja2>=3.1.6",
+]
+
+[project.scripts]
+plainly = "plainly.cli:main"
