@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+
+{% block title %}Home{% endblock %}
+
+{% block content %}
+<section class="hero">
+    <p class="eyebrow">Plainly example site</p>
+    <h1>A tiny static site, built with templates.</h1>
+    <p class="lead">
+        This example demonstrates page templates, reusable components,
+        static assets, and Jinja2 template inheritance.
+    </p>
+    <a class="button" href="about.html">Learn more</a>
+</section>
+
+<section class="cards">
+    {% for i in range(3) %}
+        {% with i=i %}
+            {% include "card.html" %}
+        {% endwith %}
+    {% endfor %}
+</section>
+{% endblock %}

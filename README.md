@@ -16,13 +16,13 @@ pip install git+https://github.com/bcostantino/plainly.git
 
 ## Usage
 
-To build a site from directory `./src` to directory `./dist`.
+Run the following command to build a site. By default, plainly reads from `src/` and writes the generated site to `dist/`.
 
 ```bash
 plainly
 ```
 
-A more complex example: To build a site from directory `./site` to directory `./out`, in verbose mode, clearing output directory for each build and running the development server with automatic reload if changes are detected inside source directory.
+A more complex example: To build a site from directory `site/` to directory `out/`, in verbose mode, clearing output directory for each build and running the development server with automatic reload if changes are detected inside source directory.
 
 ```bash
 plainly ./site -v --clean --run -o ./out
@@ -54,29 +54,63 @@ my-project/
 └── src/
     ├── pages/
     │   ├── index.html
-    │   └── about.html
+    │   └── ...
     ├── templates/
-    │   ├── contact-form.html
-    │   └── base.html
+    │   ├── base.html
+    │   └── ...
     └── static/
         ├── css/
         ├── js/
-        └── img/
+        └── ...
 ```
 
 Inside of the source directory are three directories:
 
-- `pages` - The main content of the website. Each file will be replicated in the output directory.
+- `pages` - The main content of the website. Each file (including subdirectories) will be rendered and written to the output directory.
 - `templates` - Reusable HTML files (e.g., layouts, widgets, forms, etc.) that can be extended or embedded within pages.
 - `static` - Static files (i.e., CSS, JavaScript, images, etc.) referenced within the pages or templates.
+
+### Example Site
+
+Plainly includes a small example site demonstrating templates, pages, and static files.
+
+Clone the repository and navigate to the example:
+
+```bash
+cd examples/hello-site
+```
+
+To build the site and start the development server:
+
+```bash
+plainly --run
+```
+
+The site will be available at `http://localhost:8080`.
+
+The example demonstrates:
+
+* **Template inheritance** with `templates/base.html`
+* **Reusable components** with Jinja2 `{% include %}`
+* **Multiple pages** in `pages/`
+* **Static assets** in `static/`
+
+The generated `dist/` directory can be served by any static web server.
 
 
 ## Contributing
 
-Pull requests are welcome. For major changes, please open an issue first
-to discuss what you would like to change.
+Pull requests are welcome. For major changes, please open an issue first to discuss what you would like to change.
 
-Please make sure to update tests as appropriate.
+<!-- Please make sure to update tests as appropriate. -->
+
+### Todo
+
+- [x] add example site
+- [ ] markdown support
+- [ ] better error handling
+- [ ] CMS integrations
+- [ ] custom plugins/build extensions
 
 ## License
 

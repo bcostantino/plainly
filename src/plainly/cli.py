@@ -147,29 +147,32 @@ def build(src_dir: str, out_dir: str,
     output_paths = []
     for root, dirs, files in os.walk(page_dir):
         for file in files:
-            if file.endswith(".html"):
-                page_path = os.path.join(root, file)
-                rel_dir = os.path.relpath(root, page_dir)
-                rel_file = os.path.join(rel_dir, file) if rel_dir != "." else file
-                rel_file_url = rel_file.replace(os.path.sep, '/')
-                logger.debug(f'working on {rel_file_url}')
+            page_path = os.path.join(root, file)
+            if not file.lower().endswith(".html"):
+                logger.debug('found non html file %s, skipping', page_path)
+                continue
 
-                with open(page_path, "r", encoding="utf-8") as f:
-                    template_source = f.read()
-                template = env.from_string(template_source)  # create template from string
-                output_path = os.path.join(out_dir, rel_file)
+            rel_dir = os.path.relpath(root, page_dir)
+            rel_file = os.path.join(rel_dir, file) if rel_dir != "." else file
+            rel_file_url = rel_file.replace(os.path.sep, '/')
+            logger.debug(f'working on {rel_file_url}')
 
-                os.makedirs(os.path.dirname(output_path), exist_ok=True)
-                with open(output_path, "w", encoding="utf-8") as out:
-                    rendered_html = template.render({ 'path': rel_file_url, 'args': other_args, 'blog_content': blog_content })
-                    try:
-                        rendered_html = remove_all_comments_from_html(rendered_html)
-                        rendered_html = htmlmin.minify(rendered_html, remove_empty_space=True)
-                    except Exception as e:
-                        logger.error('failed to minify %s, caught exception: %s', rel_file_url, e)
-                    
-                    out.write(rendered_html)
-                    output_paths.append(rel_file_url)
+            with open(page_path, "r", encoding="utf-8") as f:
+                template_source = f.read()
+            template = env.from_string(template_source)  # create template from string
+            output_path = os.path.join(out_dir, rel_file)
+
+            os.makedirs(os.path.dirname(output_path), exist_ok=True)
+            with open(output_path, "w", encoding="utf-8") as out:
+                rendered_html = template.render({ 'path': rel_file_url, 'args': other_args, 'blog_content': blog_content })
+                try:
+                    rendered_html = remove_all_comments_from_html(rendered_html)
+                    rendered_html = htmlmin.minify(rendered_html, remove_empty_space=True)
+                except Exception as e:
+                    logger.error('failed to minify %s, caught exception: %s', rel_file_url, e)
+                
+                out.write(rendered_html)
+                output_paths.append(rel_file_url)
 
     # copy static files
     if os.path.exists(static_dir):

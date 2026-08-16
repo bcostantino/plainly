@@ -1,0 +1,13 @@
+<article class="card">
+    <span class="card-number">0{{ i }}</span>
+    {% if i == 1 %}
+        <h2>Templates</h2>
+        <p>Use Jinja2 inheritance and includes to reuse common HTML.</p>
+    {% elif i == 2 %}
+        <h2>Pages</h2>
+        <p>Write normal HTML files and let Plainly render them into your site.</p>
+    {% else %}
+        <h2>Static files</h2>
+        <p>CSS, JavaScript, images, and other assets are copied to the output.</p>
+    {% endif %}
+</article>
